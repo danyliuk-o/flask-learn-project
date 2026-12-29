@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}активності{% endblock %}
+
+{% block content %}
+    <h1>Екскурсії та майстер-класи</h1>
+
+    {% for activity in activities %}
+    <article>
+        <h2>{{ activity.title }}</h2>
+        <p class="meta"><strong>{{ activity.type }}</strong> · {{ activity.duration }} · {{ activity.price }} грн</p>
+        <p>Місто: {{ activity.city }}<br>Дата: {{ activity.date }}</p>
+        <p>{{ activity.description }}</p>
+        <p><a class="button" href="{{ url_for('booking', activity=activity.id) }}">Забронювати</a></p>
+    </article>
+    {% endfor %}
+{% endblock %}

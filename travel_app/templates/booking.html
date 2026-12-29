@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}бронювання{% endblock %}
+
+{% block content %}
+    <h1>Заявка на бронювання</h1>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+        <p><a href="{{ url_for('tours') }}">Повернутися до списку</a></p>
+    {% else %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('booking') }}">
+            <p>
+                <label>Ваше ім'я
+                    <input type="text" name="name" value="{{ form.name }}" required>
+                </label>
+            </p>
+            <p>
+                <label>Телефон
+                    <input type="tel" name="phone" value="{{ form.phone }}" required>
+                </label>
+            </p>
+            <p>
+                <label>Активність
+                    <select name="activity" required>
+                        <option value="">Оберіть зі списку</option>
+                        {% for activity in activities %}
+                        <option value="{{ activity.id }}" {% if form.activity == activity.id|string %}selected{% endif %}>
+                            {{ activity.title }} ({{ activity.price }} грн)
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </p>
+            <p>
+                <label>Кількість учасників
+                    <input type="number" name="people" min="1" value="{{ form.people }}" required>
+                </label>
+            </p>
+            <button type="submit">Надіслати заявку</button>
+        </form>
+    {% endif %}
+{% endblock %}

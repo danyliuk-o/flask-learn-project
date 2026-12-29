@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ТурЛенд - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div>
+            <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Головна</a>
+            <a href="{{ url_for('tours') }}" {% if request.endpoint == 'tours' %}aria-current="page"{% endif %}>Екскурсії та майстер-класи</a>
+            <a href="{{ url_for('booking') }}" {% if request.endpoint == 'booking' %}aria-current="page"{% endif %}>Бронювання</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
