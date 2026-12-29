@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}часті запитання{% endblock %}
+
+{% block content %}
+    <h1>Часті запитання</h1>
+
+    {% for item in faq %}
+    <article>
+        <h2>{{ item.question }}</h2>
+        <p>{{ item.answer }}</p>
+    </article>
+    {% endfor %}
+
+    <p><a class="button" href="{{ url_for('tours') }}">Переглянути активності</a></p>
+{% endblock %}

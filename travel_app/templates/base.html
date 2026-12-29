@@ -12,6 +12,7 @@
             <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Головна</a>
             <a href="{{ url_for('tours') }}" {% if request.endpoint == 'tours' %}aria-current="page"{% endif %}>Екскурсії та майстер-класи</a>
             <a href="{{ url_for('booking') }}" {% if request.endpoint == 'booking' %}aria-current="page"{% endif %}>Бронювання</a>
+            <a href="{{ url_for('faq') }}" {% if request.endpoint == 'faq' %}aria-current="page"{% endif %}>Часті запитання</a>
         </div>
     </nav>
 
