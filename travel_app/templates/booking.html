@@ -20,12 +20,12 @@
                 </label>
             </p>
             <p>
-                <label>Телефон
-                    <input type="tel" name="phone" value="{{ form.phone }}" required>
+                <label>Email
+                    <input type="email" name="email" value="{{ form.email }}" required>
                 </label>
             </p>
             <p>
-                <label>Активність
+                <label>Назва туру
                     <select name="activity" required>
                         <option value="">Оберіть зі списку</option>
                         {% for activity in activities %}
@@ -37,7 +37,7 @@
                 </label>
             </p>
             <p>
-                <label>Кількість учасників
+                <label>Кількість людей
                     <input type="number" name="people" min="1" value="{{ form.people }}" required>
                 </label>
             </p>

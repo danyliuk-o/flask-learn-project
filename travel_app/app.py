@@ -63,7 +63,7 @@ def booking():
     data = request.form if request.method == "POST" else request.args
     form = {
         "name": data.get("name", "").strip(),
-        "phone": data.get("phone", "").strip(),
+        "email": data.get("email", "").strip(),
         "activity": data.get("activity", ""),
         "people": data.get("people", "1"),
     }
@@ -75,16 +75,18 @@ def booking():
             (a for a in ACTIVITIES if str(a["id"]) == form["activity"]), None
         )
 
-        if not form["name"] or not form["phone"]:
-            error = "Вкажіть ім'я та телефон."
+        if not form["name"] or not form["email"]:
+            error = "Вкажіть ім'я та email."
+        elif "@" not in form["email"]:
+            error = "Вкажіть коректний email."
         elif activity is None:
-            error = "Оберіть активність зі списку."
+            error = "Оберіть тур зі списку."
         elif not form["people"].isdecimal() or int(form["people"]) < 1:
-            error = "Кількість учасників має бути цілим числом від 1."
+            error = "Кількість людей має бути цілим числом від 1."
         else:
             success = (
                 f"Дякуємо, {form['name']}! Заявку на «{activity['title']}» "
-                f"прийнято. Ми зателефонуємо за номером {form['phone']}."
+                f"прийнято. Ми напишемо на {form['email']}."
             )
 
     return render_template(
